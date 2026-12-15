@@ -26,17 +26,37 @@ def go(args):
     artifact_local_path = run.use_artifact(args.input_artifact).file()
     df = pd.read_csv(artifact_local_path)
 
-    ### start rework
     # Drop outliers
-    idx = df['price'].between(min_price, max_price)
+    idx = df['price'].between(args.min_price, args.max_price)
     df = df[idx].copy()
     
     # Convert last_review to datetime
     df['last_review'] = pd.to_datetime(df['last_review'])
 
+    import os
+    import tempfile
+    
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        # 1. Temporären Dateipfad erstellen
+        temp_file = args.output_artifact
+        local_path = os.path.join(tmp_dir, temp_file)
+        # 2. DataFrame temporär als CSV speichern (index=False verhindert eine unnötige Index-Spalte)
+        df.to_csv(local_path, index=False)
+        # 3. Neues W&B-Artefakt anlegen
+        artifact = wandb.Artifact(
+            name=args.output_artifact,
+            type=args.output_type,
+            description=args.output_description
+            )
+        # 4. Temporäre CSV-Datei hinzufügen und hochladen
+        artifact.add_file(local_path)
+        run.log_artifact(artifact)
+        # Warten bis der Upload fertig ist, bevor der temporäre Ordner gelöscht wird
+        artifact.wait()
+
+
     # finish wandb run
     run.finish()
-    ### end rework
 
 
 if __name__ == "__main__":
