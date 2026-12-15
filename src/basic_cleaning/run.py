@@ -26,6 +26,18 @@ def go(args):
     artifact_local_path = run.use_artifact(args.input_artifact).file()
     df = pd.read_csv(artifact_local_path)
 
+    ### start rework
+    # Drop outliers
+    idx = df['price'].between(min_price, max_price)
+    df = df[idx].copy()
+    
+    # Convert last_review to datetime
+    df['last_review'] = pd.to_datetime(df['last_review'])
+
+    # finish wandb run
+    run.finish()
+    ### end rework
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Perform basic data cleaning")
