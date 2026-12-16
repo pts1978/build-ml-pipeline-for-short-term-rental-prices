@@ -80,7 +80,7 @@ def go(config: DictConfig):
             _ = mlflow.run(f"{config['main']['components_repository']}/train_val_test_split",
             "main",
                 parameters={
-                    "input": "clean_sample.csv:latest"
+                    "input": "clean_sample.csv:latest",
                     "test_size": 0.2,
                     "random_seed": 42,
                     "stratify_by": "neighbourhood_group"
