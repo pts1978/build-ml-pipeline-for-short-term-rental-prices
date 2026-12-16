@@ -18,9 +18,6 @@ def go(args):
     # Download input artifact. This will also log that this script is using this
     # particular version of the artifact.
     
-    ######################
-    # YOUR CODE HERE     #
-    ######################
     import pandas as pd
 
     artifact_local_path = run.use_artifact(args.input_artifact).file()
