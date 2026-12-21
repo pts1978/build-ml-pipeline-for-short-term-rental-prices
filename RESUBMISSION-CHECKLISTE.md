@@ -2,20 +2,20 @@ RESUBMISSION-CHECKLISTE
 
 RESUBMISSION – MINIMUM FOR TONIGHT
 
-[ ] 1. Remove the secret
+[x] 1. Remove the secret
     [x] Revoke/replace the W&B API key
     [x] Remove it from the repo/files
     [x] Check that no secret is left anywhere in the project
 
-[ ] 2. Make main.py config-driven
-    [ ] Ensure test_size comes from config.yaml
-    [ ] Ensure random_seed comes from config.yaml
-    [ ] Ensure stratify_by comes from config.yaml
-    [ ] Remove hard-coded values for these settings
+[x] 2. Make main.py config-driven
+    [x] Ensure test_size comes from config.yaml
+    [x] Ensure random_seed comes from config.yaml
+    [x] Ensure stratify_by comes from config.yaml
+    [x] Remove hard-coded values for these settings
 
 [ ] 3. Align config.yaml with the best run
     [ ] Verify the best W&B run
-    [ ] Set max_tfidf_features to the best-run value
+    [x] Set max_tfidf_features to the best-run value
     [ ] Check other final parameters for consistency
     [ ] Make sure config.yaml reflects the actual final release setup
 
