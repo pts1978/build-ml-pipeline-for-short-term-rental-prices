@@ -35,7 +35,7 @@ def go(args):
     # Implement geographical boundaries
     idx = df["longitude"].between(-74.25, -73.50) & df["latitude"].between(40.5, 41.2)
     df = df[idx].copy()
-    logger.info("Filterung nach geografischen Grenzen durchgeführt")
+    logger.info("Filterung nach geografischen Grenzen für NYC durchgeführt")
 
     import os
     import tempfile
