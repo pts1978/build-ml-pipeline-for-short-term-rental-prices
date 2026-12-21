@@ -81,9 +81,9 @@ def go(config: DictConfig):
             "main",
                 parameters={
                     "input": "clean_sample.csv:latest",
-                    "test_size": 0.2,
-                    "random_seed": 42,
-                    "stratify_by": "neighbourhood_group"
+                    "test_size": config["modeling"]["test_size"],
+                    "random_seed": config["modeling"]["random_seed"],
+                    "stratify_by": config["modeling"]["stratify_by"]
                     },
                     )
 

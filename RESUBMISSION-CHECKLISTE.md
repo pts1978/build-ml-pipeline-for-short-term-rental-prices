@@ -4,8 +4,8 @@ RESUBMISSION – MINIMUM FOR TONIGHT
 
 [ ] 1. Remove the secret
     [x] Revoke/replace the W&B API key
-    [ ] Remove it from the repo/files
-    [ ] Check that no secret is left anywhere in the project
+    [x] Remove it from the repo/files
+    [x] Check that no secret is left anywhere in the project
 
 [ ] 2. Make main.py config-driven
     [ ] Ensure test_size comes from config.yaml
