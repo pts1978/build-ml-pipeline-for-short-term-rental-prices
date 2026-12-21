@@ -14,10 +14,10 @@ RESUBMISSION – MINIMUM FOR TONIGHT
     [x] Remove hard-coded values for these settings
 
 [ ] 3. Align config.yaml with the best run
-    [ ] Verify the best W&B run
+    [x] Verify the best W&B run
     [x] Set max_tfidf_features to the best-run value
-    [ ] Check other final parameters for consistency
-    [ ] Make sure config.yaml reflects the actual final release setup
+    [x] Check other final parameters for consistency
+    [x] Make sure config.yaml reflects the actual final release setup
 
 [ ] 4. Fix logging and EDA
     [ ] Add meaningful logger usage in basic_cleaning
