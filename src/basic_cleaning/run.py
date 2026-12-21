@@ -22,11 +22,12 @@ def go(args):
 
     artifact_local_path = run.use_artifact(args.input_artifact).file()
     df = pd.read_csv(artifact_local_path)
+    logger.info(f"Daten geladen: {args.input_artifact}")
 
     # Drop outliers
     idx = df['price'].between(args.min_price, args.max_price)
     df = df[idx].copy()
-    logger.info(f"Preisfilter angewendet: {args.min_priuce} zwischen {args.max_price}")
+    logger.info(f"Preisfilter angewendet: {args.min_price} zwischen {args.max_price}")
 
     # Convert last_review to datetime
     df['last_review'] = pd.to_datetime(df['last_review'])
@@ -55,6 +56,7 @@ def go(args):
         # 4. Temporäre CSV-Datei hinzufügen und hochladen
         artifact.add_file(local_path)
         run.log_artifact(artifact)
+        logger.info("Bereinigte Daten hochgeladen und in wandb geloggt.")
         # Warten bis der Upload fertig ist, bevor der temporäre Ordner gelöscht wird
         artifact.wait()
 
