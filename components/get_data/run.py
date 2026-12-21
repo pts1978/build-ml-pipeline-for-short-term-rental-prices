@@ -8,11 +8,24 @@ import os
 
 import wandb
 
-from wandb_utils.log_artifact import log_artifact
-
 logging.basicConfig(level=logging.INFO, format="%(asctime)-15s %(message)s")
 logger = logging.getLogger()
 
+def log_artifact(
+    artifact_name,
+    artifact_type,
+    artifact_description,
+    filename,
+    wandb_run,
+):
+    artifact = wandb.Artifact(
+        artifact_name,
+        type=artifact_type,
+        description=artifact_description,
+    )
+    artifact.add_file(filename)
+    wandb_run.log_artifact(artifact)
+    artifact.wait()
 
 def go(args):
 
